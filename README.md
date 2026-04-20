@@ -294,7 +294,3 @@ All synthetic data is seed-controlled. Same seed → same data → same results 
 All components run **fully locally** — no paid APIs, no data leaves your machine.
 
 ---
-
-## License
-
-MIT

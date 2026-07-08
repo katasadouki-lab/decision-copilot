@@ -13,13 +13,13 @@
 
 ## What This System Does
 
-Most companies have dashboards full of numbers. No one interprets them 24/7. This system does.
+Most companies have dashboards full of numbers. No one interprets them 24/7.
 
 Given a business question like *"Why is our revenue dropping?"*, the copilot:
 
 1. **Detects** which KPIs are anomalous (rolling z-score, statistically significant)
 2. **Decomposes** the revenue drop into `Sessions × Conversion Rate × AOV` attribution
-3. **Validates** hypotheses against actual data — discards anything unsupported
+3. **Validates** hypotheses against actual data 
 4. **Retrieves** relevant business context from company documents (RAG)
 5. **Generates** ranked recommended actions with confidence scores
 6. **Explains** everything in plain language for non-technical stakeholders
@@ -56,13 +56,13 @@ Business Data
 │  ① Hypothesis generation        │  Rule-based library, domain knowledge
 │  ② Hypothesis validation        │  Deterministic data checks (hallucination guard)
 │  ③ RAG retrieval                │  LlamaIndex + FAISS + BGE-small-en
-│  ④ LLM synthesis                │  Mistral 7B via Ollama — structured JSON output
+│  ④ LLM synthesis                │  Mistral 7B via Ollama (structured JSON output)
 │  ⑤ Action ranking               │  score = (impact × confidence) / cost
 └─────────────────────────────────┘
          │
          ▼
 ┌──────────────────┐
-│  Evaluation      │  Root cause accuracy · evidence traceability · hallucination check
+│  Evaluation      │  Root cause accuracy, evidence traceability, hallucination check
 └──────────────────┘
          │
          ▼
@@ -91,7 +91,7 @@ Business Data
 ```
 decision-copilot/
 ├── app/
-│   ├── streamlit_app.py          # Main dashboard — Executive + Technical tabs
+│   ├── streamlit_app.py          # Main dashboard ( Executive + Technical tabs)
 │   └── pages/
 │       └── 2_🏗️_Project_Guide.py # Full architecture guide (in-app)
 ├── src/
@@ -111,7 +111,7 @@ decision-copilot/
 │       ├── constraints.md        # CAC limits, page-load SLA, financial guardrails
 │       └── product_changes.md    # Deployment history (RAG ground truth)
 ├── data/
-│   ├── raw/                      # Placeholder — connect your own data source here
+│   ├── raw/                      # Placeholder (connect your own data source here)
 │   ├── processed/                # Generated at runtime (parquet + FAISS index)
 │   └── models/                   # Downloaded at runtime (BGE-small ~130MB)
 ├── notebooks/                    # Exploration notebooks
@@ -126,7 +126,7 @@ decision-copilot/
 ### Prerequisites
 
 - Python 3.10+
-- [Ollama](https://ollama.ai) (optional — system works without LLM)
+- [Ollama](https://ollama.ai) (optional, system works without LLM)
 
 ### 1. Clone and install
 
@@ -270,7 +270,7 @@ Every hypothesis is validated against data before it reaches the LLM. Unsupporte
 Every claim in the output is traced to a specific metric + value. The evaluation layer verifies this automatically.
 
 **4. Graceful degradation**
-If Ollama is unavailable, the system returns a fully deterministic report. The LLM is augmentation, not a dependency.
+If Ollama is unavailable, the system returns a fully deterministic report. 
 
 **5. Reproducibility**
 All synthetic data is seed-controlled. Same seed → same data → same results every run.
@@ -291,6 +291,6 @@ All synthetic data is seed-controlled. Same seed → same data → same results 
 | Validation | `pydantic` |
 | Logging | `loguru` |
 
-All components run **fully locally** — no paid APIs, no data leaves your machine.
+All components run **fully locally**
 
 ---

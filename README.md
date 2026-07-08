@@ -1,6 +1,6 @@
 # Decision Intelligence Copilot
 
-> A **production-grade AI system** that detects business KPI anomalies, identifies root causes through deterministic analytics, retrieves business context via RAG, and generates ranked, evidence-backed decisions — all with zero hallucination tolerance.
+> A **production-grade AI system** that detects business KPI anomalies, identifies root causes through deterministic analytics, retrieves business context via RAG, and generates ranked, evidence-backed decisions.
 
 ![Python](https://img.shields.io/badge/Python-3.10-3776AB?style=flat&logo=python&logoColor=white)
 ![Streamlit](https://img.shields.io/badge/Streamlit-1.x-FF4B4B?style=flat&logo=streamlit&logoColor=white)
